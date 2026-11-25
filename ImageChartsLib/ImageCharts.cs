@@ -36,16 +36,16 @@ namespace ImageChartsLib
 
 
         /**
-        * Enterprise &amp; Enterprise+
-        * @param secret  (Enterprise and Enterprise+ subscription only) SECRET_KEY. Default : null
+        * Paid plans (Business, Enterprise)
+        * @param secret  (paid plans: Business, Enterprise) SECRET_KEY. Default : null
         */
         public ImageCharts(string secret) : this(secret, null)
         {
         }
 
         /**
-        * Enterprise &amp; Enterprise+
-        * @param secret  (Enterprise and Enterprise+ subscription only) SECRET_KEY. Default : null
+        * Paid plans (Business, Enterprise)
+        * @param secret  (paid plans: Business, Enterprise) SECRET_KEY. Default : null
         * @param timeout  Request timeout (in millisecond) when calling toBuffer() or toDataURI(). Default if null : 5000
         */
         public ImageCharts(string secret, int? timeout) : this(null, null, null, null, secret, timeout, null)
@@ -54,11 +54,11 @@ namespace ImageChartsLib
 
         /**
         * On-premise
-        * @param protocol  (On-Premise subscription only) custom protocol. Default if null : "https"
-        * @param host  (Enterprise, Enterprise+ and On-Premise subscription only) custom domain. Default if null : "image-charts.com"
-        * @param port  (On-Premise subscription only) custom port. Default if null "443"
+        * @param protocol  custom protocol ("http" with a custom domain). Default if null : "https"
+        * @param host  (paid plans: Business, Enterprise, and On-Premise) custom domain. An Image-Charts custom domain has no TLS: set protocol to "http" and port to 80. Default if null : "image-charts.com"
+        * @param port  custom port (80 with a custom domain). Default if null "443"
         * @param pathname  (On-Premise subscription only) custom pathname. Default if null "/chart"
-        * @param secret  (Enterprise and Enterprise+ subscription only) SECRET_KEY. Default : null
+        * @param secret  (paid plans: Business, Enterprise) SECRET_KEY. Default : null
         */
         public ImageCharts(string protocol, string host, int? port, string pathname, string secret) : this(protocol, host, port, pathname, secret, null, null)
         {
@@ -66,11 +66,11 @@ namespace ImageChartsLib
 
         /**
         * On-premise
-        * @param protocol  (On-Premise subscription only) custom protocol. Default if null : "https"
-        * @param host  (Enterprise, Enterprise+ and On-Premise subscription only) custom domain. Default if null : "image-charts.com"
-        * @param port  (On-Premise subscription only) custom port. Default if null "443"
+        * @param protocol  custom protocol ("http" with a custom domain). Default if null : "https"
+        * @param host  (paid plans: Business, Enterprise, and On-Premise) custom domain. An Image-Charts custom domain has no TLS: set protocol to "http" and port to 80. Default if null : "image-charts.com"
+        * @param port  custom port (80 with a custom domain). Default if null "443"
         * @param pathname  (On-Premise subscription only) custom pathname. Default if null "/chart"
-        * @param secret  (Enterprise and Enterprise+ subscription only) SECRET_KEY. Default : null
+        * @param secret  (paid plans: Business, Enterprise) SECRET_KEY. Default : null
         * @param timeout  Request timeout (in millisecond) when calling toBuffer() or toDataURI(). Default if null : 5000
         */
         public ImageCharts(string protocol, string host, int? port, string pathname, string secret, int? timeout) : this(protocol, host, port, pathname, secret, timeout, null)
@@ -79,11 +79,11 @@ namespace ImageChartsLib
 
         /**
         * Full constructor with custom user-agent
-        * @param protocol  (On-Premise subscription only) custom protocol. Default if null : "https"
-        * @param host  (Enterprise, Enterprise+ and On-Premise subscription only) custom domain. Default if null : "image-charts.com"
-        * @param port  (On-Premise subscription only) custom port. Default if null "443"
+        * @param protocol  custom protocol ("http" with a custom domain). Default if null : "https"
+        * @param host  (paid plans: Business, Enterprise, and On-Premise) custom domain. An Image-Charts custom domain has no TLS: set protocol to "http" and port to 80. Default if null : "image-charts.com"
+        * @param port  custom port (80 with a custom domain). Default if null "443"
         * @param pathname  (On-Premise subscription only) custom pathname. Default if null "/chart"
-        * @param secret  (Enterprise and Enterprise+ subscription only) SECRET_KEY. Default : null
+        * @param secret  (paid plans: Business, Enterprise) SECRET_KEY. Default : null
         * @param timeout  Request timeout (in millisecond) when calling toBuffer() or toDataURI(). Default if null : 5000
         * @param userAgent  Custom user-agent string. Default : null (uses default library user-agent)
         */
@@ -531,12 +531,12 @@ namespace ImageChartsLib
         }
         
         /**
-        * image-charts enterprise `account_id`
+        * Image-Charts paid plan `account_id`
         *
         * Examples :
     * {@code ImageCharts.Builder chart = new ImageCharts.Builder().icac("accountId");}
         *
-        * @param icac - image-charts enterprise `account_id`. 
+        * @param icac - Image-Charts paid plan `account_id`. 
         * @return {ImageCharts}
         * @see <a href="https://documentation.image-charts.com/enterprise/">Reference documentation</a>
         */
